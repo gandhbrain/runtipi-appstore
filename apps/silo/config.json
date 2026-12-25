@@ -7,7 +7,7 @@
   "dynamic_config": true,
   "port": 8080,
   "version": "latest",
-  "tipi_version": 1,
+  "tipi_version": 3,
   "categories": ["media"],
   "short_desc": "Self-hosted media server with Plex and Emby-compatible clients",
   "description": "Silo media server. The upstream project is in pre-release development; review its release notes before updating.",
@@ -31,7 +31,7 @@
       "label": "Host media directory",
       "env_variable": "MEDIA_ROOT",
       "required": true,
-      "default": "/s3",
+      "default": "/s3/media",
       "placeholder": "/srv/media",
       "hint": "Absolute host path. Mounted read-only in Silo at /mnt/media. Ensure PUID/PGID can read it."
     },
