@@ -22,7 +22,9 @@
       "env_variable": "SECRET_KEY",
       "required": true,
       "placeholder": "Output of: openssl rand -base64 48",
-      "hint": "Back this key up separately from Silo data. Losing it prevents recovery of encrypted credentials."
+      "hint": "Must be at least 32 characters. Back it up separately from Silo data; losing it prevents recovery of encrypted credentials.",
+      "regex": "^.{32,}$",
+      "pattern_error": "SECRET_KEY must be at least 32 characters."
     },
     {
       "type": "text",
