@@ -1,0 +1,32 @@
+services:
+  silo:
+    image: ghcr.io/silo-server/silo-server:latest
+    restart: unless-stopped
+    stop_grace_period: 2m
+    environment:
+      PORT: "8080"
+      PUID: "${PUID:-1000}"
+      PGID: "${PGID:-1000}"
+      TZ: "${TZ:-Etc/UTC}"
+      SECRET_KEY: "${SECRET_KEY}"
+      ENABLE_REDIS: "true"
+      ENABLE_MEILISEARCH: "false"
+      SILO_PUBLIC_URL: "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+      SILO_NET_DIRECT_UDP_PORT: "${SILO_NET_DIRECT_UDP_PORT:-8094}"
+      SILO_NET_TCP_CONGESTION: "off"
+      SILO_NET_TCP_SEND_BUFFER: "off"
+    ports:
+      - "${JF_PORT:-8096}:8096/tcp"
+      - "${ABS_PORT:-13378}:13378/tcp"
+      - "${SILO_NET_DIRECT_UDP_PORT:-8094}:${SILO_NET_DIRECT_UDP_PORT:-8094}/udp"
+    volumes:
+      - "${APP_DATA_DIR}/config:/config"
+      - "${APP_DATA_DIR}/transcode:/tmp/silo-transcode"
+      - "${APP_DATA_DIR}/download-artifacts:/tmp/silo-download-artifacts"
+      - "${MEDIA_ROOT:-/s3}:/mnt/media:ro"
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+
+x-runtipi:
+  schema_version: 2
